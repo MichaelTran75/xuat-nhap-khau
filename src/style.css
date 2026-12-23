@@ -1,0 +1,189 @@
+        body {
+            font-family: 'Be Vietnam Pro', sans-serif;
+            background-color: #E2D6C0;
+            color: #002D5C;
+            -webkit-user-select: none;
+            -moz-user-select: none;
+            -ms-user-select: none;
+            user-select: none;
+            font-size: 14px;
+        }
+        
+        h1, h2, h3, h4, h5, h6 {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px !important;
+            line-height: 1.4;
+        }
+        
+        p, td, th, span, div {
+            font-size: 14px;
+        }
+
+        .chart-container {
+            position: relative;
+            width: 100%;
+            height: 350px;
+            max-height: 50vh;
+        }
+        
+        @media (min-width: 768px) {
+            .chart-container {
+                height: 400px;
+            }
+        }
+
+        .content-card {
+            background-color: transparent;
+            border: none; 
+            border-top: none;
+            border-radius: 4px;
+            padding: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .pro-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 10px;
+        }
+        .pro-table th {
+            text-align: left;
+            padding: 8px 12px;
+            font-family: 'Playfair Display', serif;
+            font-weight: 700;
+            border-bottom: 2px solid #002D5C;
+            color: #002D5C;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-size: 12px !important;
+        }
+        .pro-table td {
+            padding: 10px 12px;
+            border-bottom: 1px dashed rgba(0,45,92, 0.2);
+            vertical-align: top;
+        }
+        .pro-table tr:last-child td {
+            border-bottom: none;
+        }
+        
+        .classic-divider {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 1.5rem;
+        }
+        .classic-divider::before,
+        .classic-divider::after {
+            content: "";
+            height: 1px;
+            background-color: #002D5C;
+            flex: 1;
+            opacity: 0.3;
+        }
+        .classic-divider span {
+            padding: 0 10px;
+            color: #B7791F;
+            font-family: 'Playfair Display', serif;
+            font-weight: bold;
+            text-transform: uppercase;
+            font-size: 12px;
+            letter-spacing: 1px;
+        }
+
+        .rank-badge {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            line-height: 20px;
+            background-color: #002D5C;
+            color: #E2D6C0;
+            text-align: center;
+            border-radius: 50%;
+            font-size: 10px;
+            font-weight: bold;
+        }
+
+        @media (max-width: 640px) {
+            body {
+                font-size: 10px;
+                padding-left: 8px !important;
+                padding-right: 8px !important;
+            }
+            
+            h1, h2, h3, h4, h5, h6 {
+                font-size: 12px !important;
+            }
+            
+            p, td, th, span, div {
+                font-size: 10px;
+            }
+            
+            .content-card {
+                padding: 0.75rem 0.5rem;
+                margin-bottom: 1rem;
+            }
+            
+            .pro-table th {
+                padding: 6px 4px;
+                font-size: 10px !important;
+            }
+            
+            .pro-table td {
+                padding: 6px 4px;
+                font-size: 10px;
+            }
+            
+            .classic-divider span {
+                font-size: 10px;
+            }
+            
+            .chart-container {
+                height: 400px !important;
+                max-height: none !important;
+            }
+            
+            img {
+                max-height: none !important;
+                width: calc(100vw - 16px) !important;
+                height: auto !important;
+                max-width: none !important;
+                margin-left: calc(-0.5rem) !important;
+                margin-right: calc(-0.5rem) !important;
+            }
+            
+            .flex.justify-center {
+                padding: 0 !important;
+            }
+        }
+
+        #x3d-stage {
+            --ink: #161616; position: relative; width: 100%; aspect-ratio: 16 / 9; min-height: 480px; max-height: 720px;
+            overflow: hidden; margin-bottom: 2rem; background: #E2D6C0; color: var(--ink);
+            font-family: 'Roboto Condensed', 'Arial Narrow', sans-serif;
+        }
+        #x3d-stage canvas { position: absolute; inset: 0; display: block; }
+        #x3d-stage svg.leaders { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+        #x3d-stage .label {
+            position: absolute; width: max-content; max-width: 30%; font-size: clamp(12px, 1.35vw, 16px); line-height: 1.32;
+            cursor: default; transition: color .2s, opacity .3s;
+        }
+        #x3d-stage svg.leaders { transition: opacity .3s; }
+        #x3d-stage.close .label, #x3d-stage.close .pie-label, #x3d-stage.close svg.leaders { opacity: 0; pointer-events: none; }
+        #x3d-stage .label b { font-weight: 700; }
+        #x3d-stage .label .row { display: block; font-size: inherit; }
+        #x3d-stage .label.active b { color: var(--c); }
+        #x3d-stage #l-ind  { --c: #4f7fa8; left: 1.6%; top: 11%; }
+        #x3d-stage #l-agr  { --c: #5f8f55; right: 2%; top: 11%; }
+        #x3d-stage #l-fuel { --c: #8a6a44; right: 2%; top: 63%; }
+        #x3d-stage .pie-label { transition: opacity .3s;
+            position: absolute; transform: translate(-50%, -50%); text-align: center; pointer-events: none;
+            font-size: clamp(13px, 1.55vw, 18px); line-height: 1.25; color: #111;
+        }
+        #x3d-stage .pie-label b { font-weight: 700; }
+        @media (max-width: 760px) {
+            #x3d-stage { aspect-ratio: auto; height: auto; min-height: 0; max-height: none; display: flex; flex-direction: column; }
+            #x3d-stage canvas { position: relative; }
+            #x3d-stage svg.leaders { display: none; }
+            #x3d-stage .pie-label { font-size: 11px; line-height: 1.15; }
+            #x3d-stage .label { position: relative; inset: auto !important; max-width: none; margin: 10px 16px; font-size: 15px; }
+        }

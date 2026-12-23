@@ -1,0 +1,43 @@
+{
+  "period": { "from": 2014, "to": 2026 },
+  "source": "Nguồn: Cục Hải quan, Cục Thống kê (Bộ Tài chính) — số chính thức năm 2025",
+  "partnerYear": 2025,
+
+  "growth": {
+    "labels": ["2014", "2015", "2016", "2017", "2018", "2019", "2020", "2021", "2022", "2023", "2024", "2025", "2026 (11T)"],
+    "export": [150.19, 162.11, 176.6, 214, 243.48, 264.19, 282.65, 336.31, 371.72, 354.67, 405.53, 475.04, 564.68],
+    "import": [148.05, 165.65, 174.1, 211.1, 236.69, 253.07, 262.70, 332.23, 359.57, 326.37, 380.76, 455.01, 572.49],
+    "partial": 12,
+    "note": "2026 (11T): 11 tháng đầu năm, số sơ bộ Cục Thống kê — chưa đủ năm, nét đứt."
+  },
+
+  "exportTotal": 475.04,
+  "importTotal": 455.01,
+
+  "exportMarkets": [
+    { "name": "Hoa Kỳ", "short": "US", "value": 153.2, "goods": "Máy tính, điện tử, máy móc, dệt may" },
+    { "name": "Trung Quốc", "value": 70.4, "goods": "Máy tính, điện thoại, rau quả" },
+    { "name": "EU", "value": 56.2, "goods": "Máy tính, máy móc, điện thoại, giày dép" },
+    { "name": "ASEAN", "value": 38.4, "goods": "Máy tính, máy móc, phương tiện vận tải" },
+    { "name": "Hàn Quốc", "value": 28.9, "goods": "Máy tính, điện thoại, máy móc, dệt may" }
+  ],
+  "importMarkets": [
+    { "name": "Trung Quốc", "value": 186.0, "goods": "Máy móc, nguyên phụ liệu" },
+    { "name": "Hàn Quốc", "value": 60.5, "goods": "Chip, linh kiện, máy móc" },
+    { "name": "ASEAN", "value": 52.6, "goods": "Xăng dầu, ô tô, hóa chất" },
+    { "name": "Đài Loan", "value": 33.0, "goods": "Vi mạch, bán dẫn, nhựa" },
+    { "name": "Nhật Bản", "value": 24.7, "goods": "Cơ khí, linh kiện ô tô" }
+  ],
+
+  "exportGroups": {
+    "ind":  { "name": "Công nghiệp chế biến", "value": 421.5, "items": [
+      { "name": "Máy vi tính, điện tử", "value": 107.7 }, { "name": "Điện thoại", "value": 56.7 }, { "name": "Dệt may", "value": 39.6 } ] },
+    "agr":  { "name": "Nông, lâm, thủy sản", "value": 50.8, "items": [
+      { "name": "Thủy sản", "value": 11.3 }, { "name": "Rau quả", "value": 8.6, "note": "Sầu riêng ~3.9 tỷ" }, { "name": "Gạo", "value": 4.1, "note": "8 triệu tấn" } ] },
+    "fuel": { "name": "Nhiên liệu & Khoáng sản", "value": 2.8, "items": [] }
+  },
+  "importGroups": {
+    "production": { "name": "Tư liệu sản xuất", "value": 426.1 },
+    "consumer":   { "name": "Hàng tiêu dùng", "value": 28.9 }
+  }
+}

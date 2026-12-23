@@ -1,0 +1,345 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Infographic: Thập Kỷ Vàng Son Thương Mại Việt Nam ({{period.from}}-{{period.to}})</title>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.6.3/dist/chart.umd.min.js"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&family=Playfair+Display:wght@700;900&display=swap" rel="stylesheet">
+    <style>
+/*@style.css@*/
+    </style>
+    <link href="https://fonts.googleapis.com/css2?family=Roboto+Condensed:wght@400;700&display=swap" rel="stylesheet">
+    <script type="importmap">
+    { "imports": {
+      "three": "https://cdn.jsdelivr.net/npm/three@0.171.0/build/three.module.js",
+      "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.171.0/examples/jsm/"
+    } }
+    </script>
+    <style>
+/*@tailwind.css@*/
+    </style>
+</head>
+<body class="p-4 md:p-8 max-w-7xl mx-auto">
+
+    <header class="mb-8 text-center">
+        <h1 class="font-serif font-black uppercase tracking-widest text-primary border-b-2 border-primary/20 inline-block pb-2">
+            Thập Kỷ Vàng Son Thương Mại Việt Nam
+        </h1>
+        <p class="text-center font-bold text-primary mt-2 uppercase text-[12px] tracking-widest opacity-80">
+            {{period.from}} - {{period.to}}
+        </p>
+    </header>
+
+    <section id="growth">
+        <div class="content-card">
+            <div class="classic-divider"><span>Tổng Quan</span></div>
+            <h2 class="font-bold text-center mb-2 uppercase tracking-wide text-primary">Hành Trình Tăng Trưởng Vượt Bậc</h2>
+            <p class="text-center text-primary/80 mb-6 max-w-3xl mx-auto italic font-serif">
+                "Giai đoạn {{period.from}}-{{period.to}} chứng kiến sự tăng trưởng phi mã, khẳng định vị thế mắt xích quan trọng trong chuỗi cung ứng toàn cầu."
+            </p>
+            <div class="chart-container">
+                <canvas id="growthChart"></canvas>
+            </div>
+            <p class="text-center text-[12px] opacity-70 italic font-serif mt-2">{{growth.note}}</p>
+        </div>
+    </section>
+
+    <section id="partners">
+        <div class="classic-divider"><span>Đối Tác Chiến Lược {{partnerYear}}</span></div>
+        
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            
+            <div class="content-card mb-0">
+                <h3 class="font-bold text-center mb-2 text-emerald">Thị Trường Xuất Khẩu</h3>
+                <div class="w-16 h-0.5 bg-emerald-600 mx-auto mb-4 opacity-50"></div>
+                
+                <div class="chart-container mb-6" style="height: 250px;">
+                    <canvas id="exportChart"></canvas>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="pro-table">
+                        <thead>
+                            <tr>
+                                <th class="w-10 text-center">#</th>
+                                <th>Thị trường</th>
+                                <th class="text-right">Tỷ USD</th>
+                                <th class="text-right">Tỷ trọng</th>
+                                <th class="pl-4">Mặt hàng chính</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center"><span class="rank-badge bg-emerald-800">1</span></td>
+                                <td class="font-bold text-primary">{{exportMarkets.0.name}}</td>
+                                <td class="text-right font-bold">{{exportMarkets.0.value|1}}</td>
+                                <td class="text-right text-emerald-700">{{exportMarkets.0.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">{{exportMarkets.0.goods}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><span class="rank-badge bg-emerald-700 opacity-80">2</span></td>
+                                <td class="font-bold text-primary">{{exportMarkets.1.name}}</td>
+                                <td class="text-right font-bold">{{exportMarkets.1.value|1}}</td>
+                                <td class="text-right text-emerald-700">{{exportMarkets.1.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">{{exportMarkets.1.goods}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><span class="rank-badge bg-emerald-600 opacity-70">3</span></td>
+                                <td class="font-medium">{{exportMarkets.2.name}}</td>
+                                <td class="text-right">{{exportMarkets.2.value|1}}</td>
+                                <td class="text-right opacity-80">{{exportMarkets.2.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">{{exportMarkets.2.goods}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><span class="rank-badge bg-emerald-500 opacity-60">4</span></td>
+                                <td class="font-medium">{{exportMarkets.3.name}}</td>
+                                <td class="text-right">{{exportMarkets.3.value|1}}</td>
+                                <td class="text-right opacity-80">{{exportMarkets.3.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">{{exportMarkets.3.goods}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><span class="rank-badge bg-emerald-400 opacity-50">5</span></td>
+                                <td class="font-medium">{{exportMarkets.4.name}}</td>
+                                <td class="text-right">{{exportMarkets.4.value|1}}</td>
+                                <td class="text-right opacity-80">{{exportMarkets.4.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">{{exportMarkets.4.goods}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">-</td>
+                                <td class="font-medium italic">Khác</td>
+                                <td class="text-right italic">{{exportOther.value|2}}</td>
+                                <td class="text-right opacity-80 italic">{{exportOther.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">Đa dạng ngành hàng</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+
+            <div class="content-card mb-0">
+                <h3 class="font-bold text-center mb-2 text-ruby">Thị Trường Nhập Khẩu</h3>
+                <div class="w-16 h-0.5 bg-ruby mx-auto mb-4 opacity-50"></div>
+
+                <div class="chart-container mb-6" style="height: 250px;">
+                    <canvas id="importChart"></canvas>
+                </div>
+                
+                <div class="overflow-x-auto">
+                    <table class="pro-table">
+                        <thead>
+                            <tr>
+                                <th class="w-10 text-center">#</th>
+                                <th>Thị trường</th>
+                                <th class="text-right">Tỷ USD</th>
+                                <th class="text-right">Tỷ trọng</th>
+                                <th class="pl-4">Mặt hàng chính</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr>
+                                <td class="text-center"><span class="rank-badge bg-ruby">1</span></td>
+                                <td class="font-bold text-primary">{{importMarkets.0.name}}</td>
+                                <td class="text-right font-bold">{{importMarkets.0.value|1}}</td>
+                                <td class="text-right text-ruby">{{importMarkets.0.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">{{importMarkets.0.goods}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><span class="rank-badge bg-ruby opacity-80">2</span></td>
+                                <td class="font-bold text-primary">{{importMarkets.1.name}}</td>
+                                <td class="text-right font-bold">{{importMarkets.1.value|1}}</td>
+                                <td class="text-right text-ruby">{{importMarkets.1.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">{{importMarkets.1.goods}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><span class="rank-badge bg-ruby opacity-70">3</span></td>
+                                <td class="font-medium">{{importMarkets.2.name}}</td>
+                                <td class="text-right">{{importMarkets.2.value|1}}</td>
+                                <td class="text-right opacity-80">{{importMarkets.2.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">{{importMarkets.2.goods}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><span class="rank-badge bg-ruby opacity-60">4</span></td>
+                                <td class="font-medium">{{importMarkets.3.name}}</td>
+                                <td class="text-right">{{importMarkets.3.value|1}}</td>
+                                <td class="text-right opacity-80">{{importMarkets.3.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">{{importMarkets.3.goods}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center"><span class="rank-badge bg-ruby opacity-50">5</span></td>
+                                <td class="font-medium">{{importMarkets.4.name}}</td>
+                                <td class="text-right">{{importMarkets.4.value|1}}</td>
+                                <td class="text-right opacity-80">{{importMarkets.4.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">{{importMarkets.4.goods}}</td>
+                            </tr>
+                            <tr>
+                                <td class="text-center">-</td>
+                                <td class="font-medium italic">Khác</td>
+                                <td class="text-right italic">{{importOther.value|2}}</td>
+                                <td class="text-right opacity-80 italic">{{importOther.share|1}}%</td>
+                                <td class="pl-4 text-[13px] opacity-80 italic">Thiết bị & nguyên vật liệu</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="value-groups">
+        <div class="content-card mt-8">
+            <div class="classic-divider"><span>Phân Tích</span></div>
+            <h2 class="font-bold text-center mb-6 uppercase tracking-wide text-primary">Cơ Cấu Giá Trị Xuất Khẩu — Nhóm Hàng Chính</h2>
+            
+            <div id="x3d-stage">
+              <svg class="leaders" id="leaders">
+                <defs><marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse">
+                  <path d="M0,0 L10,5 L0,10 z" fill="#161616"/></marker></defs>
+              </svg>
+              <div class="pie-label" id="pie-label"><b>Công nghiệp<br>chế biến</b><br>({{exportGroups.ind.share|1}}%)</div>
+
+              <div class="label" id="l-ind" data-slice="ind">
+                <b class="row">NHÓM NGÀNH:</b><span class="row">{{exportGroups.ind.name}}</span>
+                <span class="row"><b>GIÁ TRỊ:</b> {{exportGroups.ind.value|1}} Tỷ $</span>
+                <span class="row"><b>TỶ TRỌNG:</b> {{exportGroups.ind.share|1}}%</span>
+                <b class="row">CHI TIẾT &amp; TIỀM NĂNG:</b>
+                <span class="row">{{exportGroups.ind.items.0.name}} (~{{exportGroups.ind.items.0.value|1}} tỷ USD)</span>
+                <span class="row">{{exportGroups.ind.items.1.name}} (~{{exportGroups.ind.items.1.value|1}} tỷ USD)</span>
+                <span class="row">{{exportGroups.ind.items.2.name}} (~{{exportGroups.ind.items.2.value|1}} tỷ USD)</span>
+              </div>
+              <div class="label" id="l-agr" data-slice="agr">
+                <b class="row">NHÓM NGÀNH:</b><span class="row">{{exportGroups.agr.name}}</span>
+                <span class="row"><b>GIÁ TRỊ:</b> {{exportGroups.agr.value|1}} Tỷ $</span>
+                <span class="row"><b>TỶ TRỌNG:</b> {{exportGroups.agr.share|1}}%</span>
+                <b class="row">CHI TIẾT &amp; TIỀM NĂNG:</b>
+                <span class="row">{{exportGroups.agr.items.0.name}} (~{{exportGroups.agr.items.0.value|1}} tỷ USD)</span>
+                <span class="row">{{exportGroups.agr.items.1.name}} (~{{exportGroups.agr.items.1.value|1}} tỷ USD)</span>
+                <span class="row">(Sầu riêng dẫn đầu)</span>
+                <span class="row">{{exportGroups.agr.items.2.name}} (~{{exportGroups.agr.items.2.value|1}} tỷ USD)</span>
+              </div>
+              <div class="label" id="l-fuel" data-slice="fuel">
+                <b class="row">NHÓM NGÀNH:</b><b class="row">{{exportGroups.fuel.name}}</b>
+                <span class="row"><b>GIÁ TRỊ:</b> {{exportGroups.fuel.value|1}} Tỷ $</span>
+                <span class="row"><b>TỶ TRỌNG:</b> {{exportGroups.fuel.share|1}}%</span>
+                <b class="row">CHI TIẾT &amp; TIỀM NĂNG:</b>
+                <span class="row">Dầu thô, Than đá,</span>
+                <span class="row">Xăng dầu</span>
+              </div>
+            </div>
+
+            <div class="overflow-x-auto">
+                <table class="pro-table">
+                    <thead>
+                        <tr>
+                            <th class="w-1/4">Nhóm ngành</th>
+                            <th class="text-right">Giá trị (Tỷ $)</th>
+                            <th class="text-right">Tỷ trọng</th>
+                            <th class="pl-6">Chi tiết & Tiềm năng (Ước tính)</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold text-primary text-[15px] font-serif">{{exportGroups.ind.name}}</td>
+                            <td class="text-right font-bold text-emerald">{{exportGroups.ind.value|1}}</td>
+                            <td class="text-right">{{exportGroups.ind.share|1}}%</td>
+                            <td class="pl-6">
+                                <div class="space-y-1">
+                                    <p><strong class="text-emerald">{{exportGroups.ind.items.0.name}}:</strong> ~{{exportGroups.ind.items.0.value|1}} tỷ USD</p>
+                                    <p><strong class="text-emerald">{{exportGroups.ind.items.1.name}}:</strong> ~{{exportGroups.ind.items.1.value|1}} tỷ USD</p>
+                                    <p><strong class="text-emerald">{{exportGroups.ind.items.2.name}}:</strong> ~{{exportGroups.ind.items.2.value|1}} tỷ USD</p>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-primary text-[15px] font-serif">{{exportGroups.agr.name}}</td>
+                            <td class="text-right font-bold text-emerald">{{exportGroups.agr.value|1}}</td>
+                            <td class="text-right">{{exportGroups.agr.share|1}}%</td>
+                            <td class="pl-6">
+                                <div class="space-y-1">
+                                    <p><strong class="text-emerald">{{exportGroups.agr.items.0.name}}:</strong> ~{{exportGroups.agr.items.0.value|1}} tỷ USD</p>
+                                    <p><strong class="text-emerald">{{exportGroups.agr.items.1.name}}:</strong> ~{{exportGroups.agr.items.1.value|1}} tỷ USD ({{exportGroups.agr.items.1.note}})</p>
+                                    <p><strong class="text-emerald">{{exportGroups.agr.items.2.name}}:</strong> ~{{exportGroups.agr.items.2.value|1}} tỷ USD ({{exportGroups.agr.items.2.note}})</p>
+                                </div>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-primary text-[15px] font-serif">{{exportGroups.fuel.name}}</td>
+                            <td class="text-right font-bold text-emerald">{{exportGroups.fuel.value|1}}</td>
+                            <td class="text-right">{{exportGroups.fuel.share|1}}%</td>
+                            <td class="pl-6 italic text-gray-600">Dầu thô, Than đá, Xăng dầu</td>
+                        </tr>
+                        <tr class="bg-primary text-[#E2D6C0]">
+                            <td class="font-bold uppercase tracking-wider pl-2 border-none">Tổng cộng</td>
+                            <td class="text-right font-bold text-gold border-none">{{exportTotal|2}}</td>
+                            <td class="text-right font-bold text-gold border-none">100%</td>
+                            <td class="border-none"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <section id="import-structure">
+        <div class="content-card mb-0">
+             <div class="classic-divider"><span>Nhập Khẩu</span></div>
+            <h2 class="font-bold text-center mb-6 uppercase tracking-wide text-primary">Cơ Cấu Nhập Khẩu — Phân Loại Theo Công Dụng</h2>
+            <div class="overflow-x-auto">
+                <table class="pro-table">
+                    <thead>
+                        <tr>
+                            <th class="w-1/4">Phân loại</th>
+                            <th class="text-right">Giá trị (Tỷ $)</th>
+                            <th class="text-right">Tỷ trọng</th>
+                            <th class="pl-6">Chi tiết & Ý nghĩa</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <td class="font-bold text-primary text-[15px] font-serif">{{importGroups.production.name}}</td>
+                            <td class="text-right font-bold text-ruby">{{importGroups.production.value|1}}</td>
+                            <td class="text-right">{{importGroups.production.share|1}}%</td>
+                            <td class="pl-6">
+                                <div class="mb-1 text-primary/80 font-bold text-xs uppercase">Tập trung phục vụ xuất khẩu:</div>
+                                <ul class="list-disc list-inside opacity-90 pl-1 space-y-1 italic">
+                                    <li>Linh kiện điện tử (Từ Hàn, Đài, TQ)</li>
+                                    <li>Máy móc, thiết bị mở rộng nhà xưởng</li>
+                                    <li>Nguyên phụ liệu dệt may</li>
+                                </ul>
+                            </td>
+                        </tr>
+                        <tr>
+                            <td class="font-bold text-primary text-[15px] font-serif">{{importGroups.consumer.name}}</td>
+                            <td class="text-right font-bold text-ruby">{{importGroups.consumer.value|1}}</td>
+                            <td class="text-right">{{importGroups.consumer.share|1}}%</td>
+                            <td class="pl-6">
+                                <span class="block text-primary/80 italic">Ô tô nguyên chiếc, điện gia dụng & thực phẩm</span>
+                            </td>
+                        </tr>
+                        <tr class="bg-primary text-[#E2D6C0]">
+                            <td class="font-bold uppercase tracking-wider pl-2 border-none">Tổng cộng</td>
+                            <td class="text-right font-bold text-gold border-none">{{importTotal|2}}</td>
+                            <td class="text-right font-bold text-gold border-none">100%</td>
+                            <td class="border-none"></td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </section>
+
+    <footer class="text-center py-4 mt-8 opacity-60 text-[12px] font-serif italic border-t border-primary/20">
+        {{source}}
+    </footer>
+
+    <script>
+/*@data.json@*/
+/*@charts.js@*/
+    </script>
+    <script type="module">
+/*@pie@*/
+</script>
+</body>
+</html>
